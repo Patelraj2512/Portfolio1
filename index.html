@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raj Patel · Cloud Town</title>
+<meta name="claude:search" content="A playful personal portfolio for a cloud, DevOps and security student, built as a hand-made looking 3D toy town floating on clouds. Every building is a project: a watchtower scanner, a fort for intrusion detection, a bucket yard where a little Lambda drone locks every bucket that goes public, a SOC control room, an observatory, a radar, a farm marketplace app and a signal mast that pings the town. The town grows in with a springy intro, has a day and night switch with glowing windows and fireflies, and counts deploys and pings live. Below are tilting felt project cards, scrolling ribbons, a pinned sideways pipeline of how code gets shipped, draggable skill stickers, a whack-a-mole style mini game about locking public buckets, a board-game journey path, embroidered certificate patches and a postcard contact form. It resembles an interactive game-like developer portfolio.">
+<meta name="description" content="Raj Patel, B.Tech IT student at CHARUSAT, builds in cloud, DevOps and security. Explore a hand-made 3D town where every building is a project.">
+<meta name="theme-color" content="#a8d8ff">
+<meta property="og:title" content="Raj Patel · Cloud Town">
+<meta property="og:description" content="A little 3D town where every building is a project. Cloud, DevOps and security work by Raj Patel.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Figtree:wght@400;500;600;700;800&family=Kalam:wght@400;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body class="is-loading">
+
+<a class="skip-link" href="#about">Skip to content</a>
+
+<!-- Loader: three toy blocks spell RAJ while the town is built -->
+<div class="loader" id="loader" role="status" aria-live="polite">
+  <div class="blocks" aria-hidden="true">
+    <span class="blk blk-1">R</span><span class="blk blk-2">A</span><span class="blk blk-3">J</span>
+  </div>
+  <p class="load-step"><span id="load-step">Pouring the foundations</span></p>
+  <div class="load-bar" aria-hidden="true"><i id="load-fill"></i></div>
+  <p class="load-pct" id="load-pct">0%</p>
+  <button class="pill skip" id="skip" type="button">Skip intro <kbd>Enter</kbd></button>
+</div>
+
+<header class="nav" id="nav">
+  <a class="logo" href="#town" aria-label="Raj Patel, back to the town">
+    <span class="logo-mark" aria-hidden="true"></span><span>raj<b>.</b>patel</span>
+  </a>
+  <nav class="nav-links" id="nav-links" aria-label="Sections">
+    <a href="#town">Town</a>
+    <a href="#about">About</a>
+    <a href="#work">Work</a>
+    <a href="#toolbox">Toolbox</a>
+    <a href="#play">Play</a>
+    <a href="#journey">Journey</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="nav-end">
+    <button class="pill sound" id="sound" type="button" aria-pressed="false" title="Toggle sound effects">
+      <span class="sound-ico" aria-hidden="true"><i></i><i></i><i></i></span><span class="sound-txt">Sound off</span>
+    </button>
+    <a class="pill pill-ink" href="#resume">Resume</a>
+    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><i></i><i></i></button>
+  </div>
+</header>
+
+<main>
+  <!-- ============ The town ============ -->
+  <section class="town" id="town" aria-label="Cloud town">
+    <div class="sky" aria-hidden="true">
+      <span class="stars"></span><span class="stars stars-2"></span>
+      <span class="sky-sun"></span>
+      <span class="puff p1"></span><span class="puff p2"></span><span class="puff p3"></span><span class="puff p4"></span>
+    </div>
+
+    <div class="stage" id="stage">
+      <canvas id="town-canvas" aria-hidden="true"></canvas>
+      <div class="tags" id="tags" aria-hidden="true"></div>
+    </div>
+
+    <div class="hero-copy" id="hero-copy">
+      <p class="kicker"><span class="live" aria-hidden="true"></span>Raj Patel · Cloud, DevOps and security</p>
+      <h1 class="title" id="title">I build clouds that fix themselves.</h1>
+      <p class="lede">This little town is my portfolio. Every building is a project I made. Click one to step inside, drag to spin the island, and say hi to Bit.</p>
+      <div class="cta">
+        <button class="btn btn-yellow" id="tour" type="button">Take the tour <span aria-hidden="true">→</span></button>
+        <a class="btn btn-white" href="#work">See all projects</a>
+      </div>
+      <p class="ticker" id="ticker" aria-hidden="true" hidden>
+        <span class="live"></span><span class="tk-lbl">Live since you landed</span>
+        <span class="tk"><b data-k="deploy">0</b> <i data-one="deploy" data-many="deploys">deploys</i></span>
+        <span class="tk"><b data-k="lock">0</b> <i data-one="bucket locked" data-many="buckets locked">buckets locked</i></span>
+        <span class="tk"><b data-k="ping">0</b> <i data-one="ping" data-many="pings">pings</i></span>
+      </p>
+    </div>
+
+    <div class="bar" id="bar">
+      <button class="round round-sm turn" type="button" data-turn="-1" aria-label="Spin the island left">↺</button>
+      <div class="dock" id="dock" role="toolbar" aria-label="Buildings in the town"></div>
+      <button class="round round-sm turn" type="button" data-turn="1" aria-label="Spin the island right">↻</button>
+      <span class="bar-sep" aria-hidden="true"></span>
+      <button class="round round-sm night" id="night" type="button" aria-pressed="false" aria-label="Night mode" title="Switch the town to night"><span class="night-ico" aria-hidden="true"></span></button>
+    </div>
+
+    <p class="hint" id="hint" aria-hidden="true">drag to spin · click a building · scroll for more</p>
+
+    <aside class="panel" id="panel" aria-label="Project details" aria-hidden="true" inert>
+      <div class="panel-card felt" data-lenis-prevent>
+        <div class="panel-top">
+          <span class="panel-place" id="p-place"></span>
+          <span class="panel-count" id="p-count"></span>
+          <button class="round round-sm" id="p-close" type="button" aria-label="Close project">✕</button>
+        </div>
+        <p class="panel-kind" id="p-kind"></p>
+        <h2 class="panel-title" id="p-title"></h2>
+        <p class="panel-badge" id="p-badge" hidden></p>
+        <p class="panel-line" id="p-line"></p>
+        <ul class="p-stats" id="p-stats" aria-label="In numbers"></ul>
+        <p class="panel-text" id="p-text"></p>
+        <div class="p-how" id="p-how">
+          <p class="p-sub">How it works</p>
+          <ol class="flow" id="p-flow"></ol>
+        </div>
+        <ul class="panel-points" id="p-points"></ul>
+        <ul class="chips" id="p-stack" aria-label="Built with"></ul>
+        <div class="panel-foot">
+          <a class="btn btn-ink btn-sm" id="p-repo" href="#" target="_blank" rel="noopener">View code on GitHub</a>
+          <div class="panel-nav">
+            <button class="round round-sm" id="p-prev" type="button" aria-label="Previous building">←</button>
+            <button class="round round-sm" id="p-next" type="button" aria-label="Next building">→</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+    <svg class="edge edge-cream" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60V28c80-18 160-18 240 0s160 18 240 0 160-18 240 0 160 18 240 0 160-18 240 0 160 18 240 0 160-18 240 0 160 18 240 0v32Z"/></svg>
+  </section>
+
+  <!-- ============ About ============ -->
+  <section class="sec sec-cream" id="about" aria-labelledby="about-h">
+    <div class="wrap">
+      <p class="eyebrow rv">Who runs this town</p>
+      <h2 class="big rv" id="about-h">I'm an IT student who likes systems that <mark class="mk mk-yellow">deploy</mark>, <mark class="mk mk-mint">scale</mark> and <mark class="mk mk-red">defend</mark> themselves.</h2>
+      <p class="about-lede rv">B.Tech IT at CHARUSAT, class of 2027. I write the app, put it in a container, ship it to AWS with a pipeline, and then build the scanners and dashboards that keep an eye on it.</p>
+      <div class="trio">
+        <article class="felt card-blue rv">
+          <span class="trio-ico" aria-hidden="true">⌂</span>
+          <h3>Build</h3>
+          <p>Full-stack apps in React, Next.js, FastAPI and Flutter, from an offline hotel POS to a farmers' marketplace that made the top 10 at a hackathon.</p>
+        </article>
+        <article class="felt card-yellow rv">
+          <span class="trio-ico" aria-hidden="true">➚</span>
+          <h3>Ship</h3>
+          <p>Docker, Kubernetes, GitHub Actions and Terraform, so code gets from my laptop to the cloud without drama.</p>
+        </article>
+        <article class="felt card-red rv">
+          <span class="trio-ico" aria-hidden="true">◈</span>
+          <h3>Defend</h3>
+          <p>Scanners, SIEM dashboards and intrusion detection that find the problem before someone else does.</p>
+        </article>
+      </div>
+      <ul class="stats" aria-label="Quick numbers">
+        <li class="stat rv"><b id="st-projects" data-count="19">19</b><span>projects built</span></li>
+        <li class="stat rv"><b data-count="80" data-suffix="+">80+</b><span>API endpoints written</span></li>
+        <li class="stat rv"><b data-count="2">2</b><span>internships</span></li>
+        <li class="stat rv"><b id="st-certs" data-count="5">5</b><span>certifications</span></li>
+        <li class="stat rv"><b class="b-sm">Top 10</b><span>hackathon finish</span></li>
+        <li class="stat rv"><b>&lt;10s</b><span>to lock a public bucket</span></li>
+      </ul>
+    </div>
+    <div class="ribbons" aria-hidden="true">
+      <div class="ribbon rb-a"><div class="rb-track" id="rb-1"></div></div>
+      <div class="ribbon rb-b"><div class="rb-track" id="rb-2"></div></div>
+    </div>
+  </section>
+
+  <!-- ============ Work ============ -->
+  <section class="sec sec-sky" id="work" aria-labelledby="work-h">
+    <svg class="edge edge-sky" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60V30c120 20 240 20 360 0s240-20 360 0 240 20 360 0 240-20 360 0 240 20 360 0 240-20 360 0v30Z"/></svg>
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow rv">The blueprints</p>
+        <h2 class="big rv" id="work-h">Eight buildings, eight things I'm proud of.</h2>
+        <p class="note rv">Each one is a building in the town up top. Hit "Visit" to fly there.</p>
+      </div>
+      <div class="blueprints" id="blueprints"></div>
+
+      <div class="sec-head sec-head-sm">
+        <h3 class="mid rv">More from the workshop</h3>
+        <div class="filters rv" id="filters" role="group" aria-label="Filter projects"></div>
+      </div>
+      <ul class="workshop" id="workshop"></ul>
+    </div>
+  </section>
+
+  <!-- ============ How I ship ============ -->
+  <section class="sec sec-cream ship" id="ship" aria-labelledby="ship-h">
+    <svg class="edge edge-cream" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60V28c80-18 160-18 240 0s160 18 240 0 160-18 240 0 160 18 240 0 160-18 240 0 160 18 240 0 160-18 240 0 160 18 240 0v32Z"/></svg>
+    <div class="wrap ship-head">
+      <p class="eyebrow rv">How I ship</p>
+      <h2 class="big rv" id="ship-h">From a commit to a cloud that heals itself.</h2>
+      <p class="note rv">The road a change takes in my DevOps projects, from the first commit to the fix that happens on its own.</p>
+    </div>
+    <div class="ship-view">
+      <ol class="ship-track" id="ship-track"></ol>
+      <span class="parcel" id="parcel" aria-hidden="true"><i>λ</i></span>
+    </div>
+  </section>
+
+  <!-- ============ Toolbox ============ -->
+  <section class="sec sec-sky" id="toolbox" aria-labelledby="tool-h">
+    <svg class="edge edge-sky" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60V30c120 20 240 20 360 0s240-20 360 0 240 20 360 0 240-20 360 0 240 20 360 0 240-20 360 0v30Z"/></svg>
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow rv">The toolbox</p>
+        <h2 class="big rv" id="tool-h">Everything I build with, as stickers.</h2>
+        <p class="note rv">Go on, drag them around. Throw one.</p>
+      </div>
+      <div class="legend rv" id="legend" role="group" aria-label="Highlight a group"></div>
+      <div class="board felt rv" id="board">
+        <ul class="stickers" id="stickers"></ul>
+        <button class="pill pill-sm board-reset" id="board-reset" type="button">Tidy up</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Beat my Lambda ============ -->
+  <section class="sec sec-cream" id="play" aria-labelledby="play-h">
+    <svg class="edge edge-cream" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60V28c80-18 160-18 240 0s160 18 240 0 160-18 240 0 160 18 240 0 160-18 240 0 160 18 240 0 160-18 240 0 160 18 240 0v32Z"/></svg>
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow rv">Break room</p>
+        <h2 class="big rv" id="play-h">Beat my Lambda.</h2>
+        <p class="note rv">Buckets keep going public. Lock each one before its data leaks. Click, tap, or press 1 to 9.</p>
+      </div>
+      <div class="game rv" id="game">
+        <div class="g-board felt">
+          <ol class="g-grid" id="g-grid" aria-label="Buckets"></ol>
+        </div>
+        <div class="g-side felt card-yellow">
+          <div class="g-time" aria-hidden="true"><i id="g-fill"></i></div>
+          <p class="g-clock"><b id="g-sec">30.0</b> seconds left</p>
+          <ul class="g-score">
+            <li><b id="g-locked">0</b><span>locked</span></li>
+            <li><b id="g-leaked">0</b><span>leaked</span></li>
+            <li><b id="g-best">0</b><span>your best</span></li>
+          </ul>
+          <p class="g-msg" id="g-msg" role="status">Thirty seconds. How many can you lock before the data gets out?</p>
+          <button class="btn btn-red" id="g-start" type="button">Start the round</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Journey ============ -->
+  <section class="sec sec-sky" id="journey" aria-labelledby="journey-h">
+    <svg class="edge edge-sky" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60V30c120 20 240 20 360 0s240-20 360 0 240 20 360 0 240-20 360 0 240 20 360 0 240-20 360 0v30Z"/></svg>
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow rv">The road so far</p>
+        <h2 class="big rv" id="journey-h">Roll the dice, move seven squares.</h2>
+      </div>
+      <div class="road" id="road">
+        <svg class="road-svg" id="road-svg" aria-hidden="true"><path class="road-base" id="road-base"/><path class="road-done" id="road-done"/></svg>
+        <span class="token" id="token" aria-hidden="true"><i></i></span>
+        <ol class="stops" id="stops"></ol>
+      </div>
+
+      <div class="sec-head sec-head-sm">
+        <h3 class="mid rv">Badges sewn on</h3>
+        <p class="note rv">Certifications, stitched on the jacket.</p>
+      </div>
+      <ul class="patches" id="patches"></ul>
+    </div>
+  </section>
+
+  <!-- ============ Contact ============ -->
+  <section class="sec sec-cream" id="contact" aria-labelledby="contact-h">
+    <svg class="edge edge-cream" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60V28c80-18 160-18 240 0s160 18 240 0 160-18 240 0 160 18 240 0 160-18 240 0 160 18 240 0 160-18 240 0 160 18 240 0v32Z"/></svg>
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow rv">Post office</p>
+        <h2 class="big rv" id="contact-h">Send a postcard to the town.</h2>
+        <p class="note rv" id="status-line"></p>
+      </div>
+
+      <div class="postcard rv" id="postcard">
+        <form class="pc-write" id="msg-form" novalidate>
+          <label class="pc-label" for="msg-body">Dear Raj,</label>
+          <textarea id="msg-body" name="message" rows="6" required placeholder="We have an internship you might like..."></textarea>
+          <div class="pc-row">
+            <label for="msg-name">From</label>
+            <input id="msg-name" name="name" type="text" autocomplete="name" required placeholder="Your name">
+          </div>
+          <div class="pc-row">
+            <label for="msg-email">Reply to</label>
+            <input id="msg-email" name="email" type="email" autocomplete="email" required placeholder="you@company.com">
+          </div>
+          <div class="pc-send">
+            <button class="btn btn-red" type="submit">Post it <span aria-hidden="true">✉</span></button>
+            <p class="pc-status" id="msg-status" role="status">Opens your mail app with the postcard ready to send.</p>
+          </div>
+        </form>
+        <div class="pc-side">
+          <div class="stamp" id="stamp" aria-hidden="true">
+            <span class="stamp-art"></span>
+            <span class="stamp-txt">Cloud Post</span>
+          </div>
+          <span class="postmark" aria-hidden="true">GUJARAT<br>INDIA<br><b id="pm-year">2026</b></span>
+          <ul class="addr" id="addr"></ul>
+        </div>
+      </div>
+
+      <div class="tickets" id="resume" aria-labelledby="resume-h">
+        <h3 class="mid rv" id="resume-h">Grab a resume</h3>
+        <div class="ticket-row" id="tickets"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="ground" aria-hidden="true">
+    <span class="g-hill h1"></span><span class="g-hill h2"></span><span class="g-hill h3"></span>
+  </div>
+  <div class="wrap foot-in">
+    <p class="foot-note">Made by hand, with a lot of chai, by Raj Patel.</p>
+    <p class="foot-meta">© <span id="year">2026</span> · <span id="ist">--:--</span> in Gujarat</p>
+    <a class="pill" href="#town">Fly back to town <span aria-hidden="true">↑</span></a>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+<script type="module" src="js/main.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
